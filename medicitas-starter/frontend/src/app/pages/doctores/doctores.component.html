@@ -1,0 +1,43 @@
+<section class="container py-5">
+  <div class="section-card p-4 mb-4">
+    <div class="row g-3 align-items-end">
+      <div class="col-lg-8">
+        <h1 class="h2 fw-bold mb-2">Doctores disponibles</h1>
+        <p class="text-secondary mb-0">
+          Aquí se usa <strong>double binding</strong> con <code>[(ngModel)]</code> y <strong>query params</strong> para filtrar.
+        </p>
+      </div>
+
+      <div class="col-lg-4">
+        <label class="form-label fw-semibold">Filtrar por especialidad</label>
+        <select class="form-select" [(ngModel)]="especialidadSeleccionada" (change)="aplicarFiltro()">
+          <option value="todas">Todas</option>
+          @for (item of especialidades(); track item.id_especialidad) {
+            <option [value]="item.nombre">{{ item.nombre }}</option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+
+  @if (cargando()) {
+    <div class="section-card p-4 text-center">
+      <p class="mb-0">Cargando doctores...</p>
+    </div>
+  } @else {
+    @if (doctores().length > 0) {
+      <div class="row g-4">
+        @for (doctor of doctores(); track doctor.id_doctor) {
+          <div class="col-md-6 col-xl-4">
+            <app-doctor-card [doctor]="doctor" (reservar)="irAgendar($event)"></app-doctor-card>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <h2 class="h4 fw-bold">No hay doctores para ese filtro</h2>
+        <p class="text-secondary mb-0">Prueba con otra especialidad o vuelve a la lista completa.</p>
+      </div>
+    }
+  }
+</section>

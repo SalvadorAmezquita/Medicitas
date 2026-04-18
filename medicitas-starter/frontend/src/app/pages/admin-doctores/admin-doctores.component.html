@@ -1,0 +1,41 @@
+<section class="container py-5">
+  <div class="section-card p-4">
+    <div class="mb-4">
+      <h1 class="h2 fw-bold mb-1">Administración de doctores</h1>
+      <p class="text-secondary mb-0">Vista administrativa simple para listar médicos registrados.</p>
+    </div>
+
+    @if (doctores().length > 0) {
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Doctor</th>
+              <th>Especialidad</th>
+              <th>Consultorio</th>
+              <th>Horario</th>
+              <th>Correo</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (doctor of doctores(); track doctor.id_doctor) {
+              <tr>
+                <td>{{ doctor.id_doctor }}</td>
+                <td>Dr(a). {{ doctor.nombre }} {{ doctor.apellido }}</td>
+                <td>{{ doctor.especialidad_nombre }}</td>
+                <td>{{ doctor.consultorio }}</td>
+                <td>{{ doctor.horario }}</td>
+                <td>{{ doctor.correo }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <p class="mb-0">No hay doctores registrados.</p>
+      </div>
+    }
+  </div>
+</section>

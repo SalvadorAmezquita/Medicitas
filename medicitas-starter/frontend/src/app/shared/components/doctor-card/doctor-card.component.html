@@ -1,0 +1,20 @@
+<div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden">
+  <img class="avatar-preview" [src]="doctor.foto" [alt]="'Foto de ' + doctor.nombre + ' ' + doctor.apellido">
+
+  <div class="card-body d-flex flex-column">
+    <span class="badge text-bg-primary mb-2 align-self-start">{{ doctor.especialidad_nombre }}</span>
+    <h5 class="card-title mb-1">Dr(a). {{ doctor.nombre }} {{ doctor.apellido }}</h5>
+    <p class="text-secondary mb-2">{{ doctor.especialidad_descripcion }}</p>
+
+    <div class="small text-secondary mb-3">
+      <div><strong>Consultorio:</strong> {{ doctor.consultorio }}</div>
+      <div><strong>Horario:</strong> {{ doctor.horario }}</div>
+      <div><strong>Experiencia:</strong> {{ doctor.experiencia_anios }} años</div>
+    </div>
+
+    <div class="mt-auto d-flex gap-2">
+      <a class="btn btn-outline-primary w-50" [routerLink]="['/doctor', doctor.id_doctor]">Ver detalle</a>
+      <button class="btn btn-primary w-50" type="button" (click)="onReservar()">Agendar</button>
+    </div>
+  </div>
+</div>

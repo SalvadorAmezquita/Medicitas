@@ -1,0 +1,87 @@
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-xl-9">
+      <div class="section-card p-4 p-lg-5">
+        <div class="mb-4">
+          <h1 class="h2 fw-bold">Agendar cita médica</h1>
+          <p class="text-secondary mb-0">
+            Este formulario usa <strong>ReactiveFormsModule</strong>, <strong>FormBuilder</strong> y validaciones.
+          </p>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Nombre del paciente</label>
+              <input type="text" class="form-control" formControlName="nombrePaciente">
+              @if (getField('nombrePaciente')?.touched && getField('nombrePaciente')?.invalid) {
+                <div class="form-error">Escribe un nombre válido de al menos 5 caracteres.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Correo</label>
+              <input type="email" class="form-control" formControlName="correoPaciente">
+              @if (getField('correoPaciente')?.touched && getField('correoPaciente')?.invalid) {
+                <div class="form-error">Captura un correo correcto.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Teléfono</label>
+              <input type="text" class="form-control" formControlName="telefonoPaciente">
+              @if (getField('telefonoPaciente')?.touched && getField('telefonoPaciente')?.invalid) {
+                <div class="form-error">El teléfono debe tener 10 dígitos.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Doctor</label>
+              <select class="form-select" formControlName="idDoctor">
+                <option [value]="0">Selecciona un doctor</option>
+                @for (doctor of doctores(); track doctor.id_doctor) {
+                  <option [value]="doctor.id_doctor">
+                    Dr(a). {{ doctor.nombre }} {{ doctor.apellido }} - {{ doctor.especialidad_nombre }}
+                  </option>
+                }
+              </select>
+              @if (getField('idDoctor')?.touched && getField('idDoctor')?.invalid) {
+                <div class="form-error">Debes seleccionar un doctor.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Fecha</label>
+              <input type="date" class="form-control" formControlName="fecha">
+              @if (getField('fecha')?.touched && getField('fecha')?.invalid) {
+                <div class="form-error">La fecha es obligatoria.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Hora</label>
+              <input type="time" class="form-control" formControlName="hora">
+              @if (getField('hora')?.touched && getField('hora')?.invalid) {
+                <div class="form-error">La hora es obligatoria.</div>
+              }
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-semibold">Motivo de la consulta</label>
+              <textarea rows="4" class="form-control" formControlName="motivo"></textarea>
+              @if (getField('motivo')?.touched && getField('motivo')?.invalid) {
+                <div class="form-error">El motivo debe tener al menos 10 caracteres.</div>
+              }
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end mt-4">
+            <button class="btn btn-primary btn-lg" type="submit" [disabled]="enviando()">
+              @if (enviando()) { Guardando... } @else { Guardar cita }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

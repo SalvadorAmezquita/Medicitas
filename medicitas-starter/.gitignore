@@ -1,0 +1,11 @@
+# Dependencias
+node_modules/
+.angular/
+
+# Variables de entorno
+.env
+
+# Logs y temporales
+npm-debug.log*
+.DS_Store
+dist/

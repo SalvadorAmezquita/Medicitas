@@ -1,0 +1,56 @@
+<section class="container py-5">
+  <div class="section-card p-4">
+    <div class="mb-4">
+      <h1 class="h2 fw-bold mb-1">Administración de citas</h1>
+      <p class="text-secondary mb-0">Panel simple para confirmar o cancelar citas.</p>
+    </div>
+
+    @if (citas().length > 0) {
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Paciente</th>
+              <th>Doctor</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (cita of citas(); track cita.id_cita) {
+              <tr>
+                <td>{{ cita.id_cita }}</td>
+                <td>{{ cita.paciente_nombre }}</td>
+                <td>Dr(a). {{ cita.doctor_nombre }} {{ cita.doctor_apellido }}</td>
+                <td>{{ cita.fecha }}</td>
+                <td>{{ cita.hora }}</td>
+                <td>
+                  <span class="badge-soft"
+                    [ngClass]="{
+                      'bg-warning-subtle text-warning-emphasis': cita.estado === 'Pendiente',
+                      'bg-success-subtle text-success-emphasis': cita.estado === 'Confirmada',
+                      'bg-danger-subtle text-danger-emphasis': cita.estado === 'Cancelada'
+                    }">
+                    {{ cita.estado }}
+                  </span>
+                </td>
+                <td class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-sm btn-success" type="button" (click)="cambiarEstado(cita.id_cita, 'Confirmada')">Confirmar</button>
+                  <button class="btn btn-sm btn-outline-warning" type="button" (click)="cambiarEstado(cita.id_cita, 'Pendiente')">Pendiente</button>
+                  <button class="btn btn-sm btn-outline-danger" type="button" (click)="cambiarEstado(cita.id_cita, 'Cancelada')">Cancelar</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="empty-state">
+        <p class="mb-0">No hay citas registradas.</p>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,5 @@
+@if (uiMessage.message(); as message) {
+  <div class="floating-message" [ngClass]="message.type">
+    {{ message.text }}
+  </div>
+}
